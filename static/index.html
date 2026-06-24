@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cymbal Bank — CAM Engine</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <svg class="header-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="6" fill="#003366"/>
+          <path d="M8 18C8 12.477 12.477 8 18 8s10 4.477 10 10-4.477 10-10 10S8 23.523 8 18z" fill="#1a6bb5"/>
+          <path d="M14 18h8M18 14v8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="header-title">Cymbal Bank</div>
+          <div class="header-subtitle">Credit Authorization Memo Engine</div>
+        </div>
+      </div>
+      <div class="header-badge" id="statusBadge">Ready</div>
+    </div>
+  </header>
+
+  <!-- Main layout: left panel + right panel -->
+  <main class="main">
+
+    <!-- LEFT: Upload + Progress -->
+    <section class="panel panel-left" id="leftPanel">
+
+      <!-- Upload card -->
+      <div class="card" id="uploadCard">
+        <div class="card-header">
+          <span class="card-icon">📂</span>
+          <h2 class="card-title">Source Documents</h2>
+        </div>
+
+        <div
+          class="dropzone"
+          id="dropzone"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event)"
+          onclick="document.getElementById('fileInput').click()"
+        >
+          <div class="dropzone-icon">⬆</div>
+          <p class="dropzone-primary">Drop files here or click to browse</p>
+          <p class="dropzone-secondary">PDF, XLSX, DOCX, TXT — multiple files supported</p>
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".pdf,.xlsx,.xls,.docx,.doc,.txt,.csv"
+            style="display:none"
+            onchange="handleFileSelect(event)"
+          />
+        </div>
+
+        <!-- Selected file list -->
+        <div id="fileList" class="file-list" style="display:none"></div>
+
+        <button class="btn btn-primary" id="generateBtn" onclick="generateCAM()" disabled>
+          Generate CAM
+        </button>
+      </div>
+
+      <!-- Progress card (shown after submission) -->
+      <div class="card card-progress" id="progressCard" style="display:none">
+        <div class="card-header">
+          <span class="card-icon">⚙</span>
+          <h2 class="card-title">Agent Progress</h2>
+          <div class="spinner" id="spinner"></div>
+        </div>
+        <div class="progress-log" id="progressLog"></div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: PDF Viewer -->
+    <section class="panel panel-right" id="rightPanel">
+      <div class="pdf-placeholder" id="pdfPlaceholder">
+        <div class="placeholder-icon">📄</div>
+        <p class="placeholder-title">CAM Report Preview</p>
+        <p class="placeholder-sub">Upload source documents and click <strong>Generate CAM</strong> to produce your Credit Authorization Memo. The finished PDF will appear here.</p>
+      </div>
+
+      <div class="pdf-wrapper" id="pdfWrapper" style="display:none">
+        <div class="pdf-toolbar">
+          <span class="pdf-label" id="pdfLabel">Credit Authorization Memo</span>
+          <a class="btn btn-sm btn-outline" id="downloadBtn" href="#" download>⬇ Download PDF</a>
+        </div>
+        <iframe id="pdfViewer" title="CAM PDF Viewer" allowfullscreen></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

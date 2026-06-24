@@ -1,0 +1,8 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+sse-starlette>=2.1.0
+google-cloud-storage>=3.0.0
+google-auth>=2.0.0
+vertexai[agent_engines]
+openpyxl>=3.1.0
